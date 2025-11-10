@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* :root {
+  --evo-blue: #1B4965;
+  --evo-light: #56CCF2;
+  --evo-gold: #F2C94C;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: brown;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+} */
+body {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(circle at 50% 30%, #0ea5e9 0%, #1e3a8a 35%, #020617 100%);
+  background-attachment: fixed;
+  color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(56,189,248,0.12) 0%, rgba(147,197,253,0.05) 50%, rgba(59,130,246,0.1) 100%);
+  background-size: 400% 400%;
+  mix-blend-mode: overlay;
+  animation: lightShift 20s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes lightShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(56,189,248,0.4)); }
+  50% { filter: drop-shadow(0 0 10px rgba(56,189,248,0.8)); }
+}
+canvas {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
